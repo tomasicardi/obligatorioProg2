@@ -77,8 +77,6 @@ public class EquipamientoServicio : IEquipamientoServicio
         _unidadRepositorio.CambiarEstado(unidadId, unidad.Estado);
     }
 
-   
-  .
     public void AjustarStock(int depositoId, int tipoId, int cantidad)
     {
         if (cantidad < 0)
