@@ -10,7 +10,7 @@ public class CaracteristicaServicio : ICatalogoServicio<Caracteristica>
 
     public CaracteristicaServicio()
     {
-        _repositorio = new CaracteristicaArchivo(); 
+        _repositorio = new CaracteristicaDb();
     }
 
     public int Alta(Caracteristica item)
@@ -20,6 +20,7 @@ public class CaracteristicaServicio : ICatalogoServicio<Caracteristica>
             throw new ReglaNegocioException("Ya existe una característica con ese nombre.");
 
         item.Nombre = item.Nombre.Trim();
+        item.Unidad = string.IsNullOrWhiteSpace(item.Unidad) ? null : item.Unidad.Trim();
         item.Id = _repositorio.Alta(item);
         return item.Id;
     }
@@ -31,13 +32,14 @@ public class CaracteristicaServicio : ICatalogoServicio<Caracteristica>
             throw new ReglaNegocioException("Ya existe otra característica con ese nombre.");
 
         item.Nombre = item.Nombre.Trim();
+        item.Unidad = string.IsNullOrWhiteSpace(item.Unidad) ? null : item.Unidad.Trim();
         _repositorio.Modificar(item);
     }
 
     public void Baja(int id)
     {
         if (_repositorio.EstaEnUso(id))
-            throw new ReglaNegocioException("No se puede eliminar: hay tipos de equipamiento que usan esta característica.");
+            throw new ReglaNegocioException("No se puede eliminar: hay tipos de equipamiento o unidades que usan esta característica.");
         _repositorio.Baja(id);
     }
 
@@ -50,5 +52,9 @@ public class CaracteristicaServicio : ICatalogoServicio<Caracteristica>
     {
         if (item == null || string.IsNullOrWhiteSpace(item.Nombre))
             throw new ValidacionException("El nombre de la característica es obligatorio.");
+        if (item.Nombre.Trim().Length > 30)
+            throw new ValidacionException("El nombre no puede superar los 30 caracteres.");
+        if (item.Unidad != null && item.Unidad.Trim().Length > 15)
+            throw new ValidacionException("La unidad no puede superar los 15 caracteres.");
     }
 }

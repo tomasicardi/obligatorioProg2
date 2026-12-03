@@ -7,6 +7,7 @@ namespace Obligatorio_Presentacion
     public partial class FrmClientes : Form
     {
         private IClienteServicio _clienteServicio = new ClienteServicio();
+        private IAutenticacionServicio _autenticacionServicio = new AutenticacionServicio();
 
         public FrmClientes()
         {
@@ -98,6 +99,33 @@ namespace Obligatorio_Presentacion
         private void txtBuscar_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        // El administrador le crea usuario y contraseña a un cliente que ya existe
+        private void BtnAcceso_Click(object sender, EventArgs e)
+        {
+            Cliente seleccionado = GrillaHelper.ObtenerSeleccionado<Cliente>(dgvClientes);
+            if (seleccionado == null)
+            {
+                MensajeHelper.MostrarInfo("Seleccione un cliente de la lista.");
+                return;
+            }
+
+            try
+            {
+                if (_autenticacionServicio.TieneAcceso(seleccionado.Id))
+                {
+                    MensajeHelper.MostrarInfo("Ese cliente ya tiene usuario para ingresar al sistema.");
+                    return;
+                }
+                FrmAccesoCliente frmAcceso = new FrmAccesoCliente(seleccionado);
+                if (frmAcceso.ShowDialog() == DialogResult.OK)
+                    MensajeHelper.MostrarInfo("El acceso fue creado. El cliente ya puede ingresar con su usuario.");
+            }
+            catch (Exception ex)
+            {
+                MensajeHelper.MostrarError(ex);
+            }
         }
     }
 }

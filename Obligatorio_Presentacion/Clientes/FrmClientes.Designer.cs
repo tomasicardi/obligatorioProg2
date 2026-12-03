@@ -43,6 +43,7 @@ namespace Obligatorio_Presentacion
             btnNuevo = new Button();
             btnModificar = new Button();
             btnDesactivar = new Button();
+            btnAcceso = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
             SuspendLayout();
             // 
@@ -96,48 +97,64 @@ namespace Obligatorio_Presentacion
             // 
             // colId
             // 
+            colId.DataPropertyName = "Id";
+            colId.HeaderText = "Id";
             colId.MinimumWidth = 6;
             colId.Name = "colId";
             colId.ReadOnly = true;
             // 
             // colTipo
             // 
+            colTipo.DataPropertyName = "Tipo";
+            colTipo.HeaderText = "Tipo";
             colTipo.MinimumWidth = 6;
             colTipo.Name = "colTipo";
             colTipo.ReadOnly = true;
             // 
             // colNombre
             // 
+            colNombre.DataPropertyName = "Nombre";
+            colNombre.HeaderText = "Nombre";
             colNombre.MinimumWidth = 6;
             colNombre.Name = "colNombre";
             colNombre.ReadOnly = true;
             // 
             // colIdentificacion
             // 
+            colIdentificacion.DataPropertyName = "Identificacion";
+            colIdentificacion.HeaderText = "Documento / RUT";
             colIdentificacion.MinimumWidth = 6;
             colIdentificacion.Name = "colIdentificacion";
             colIdentificacion.ReadOnly = true;
             // 
             // colTelefono
             // 
+            colTelefono.DataPropertyName = "Telefono";
+            colTelefono.HeaderText = "Teléfono";
             colTelefono.MinimumWidth = 6;
             colTelefono.Name = "colTelefono";
             colTelefono.ReadOnly = true;
             // 
             // colEmail
             // 
+            colEmail.DataPropertyName = "Email";
+            colEmail.HeaderText = "Email";
             colEmail.MinimumWidth = 6;
             colEmail.Name = "colEmail";
             colEmail.ReadOnly = true;
             // 
             // colDireccion
             // 
+            colDireccion.DataPropertyName = "Direccion";
+            colDireccion.HeaderText = "Dirección";
             colDireccion.MinimumWidth = 6;
             colDireccion.Name = "colDireccion";
             colDireccion.ReadOnly = true;
             // 
             // colActivo
             // 
+            colActivo.DataPropertyName = "Activo";
+            colActivo.HeaderText = "Activo";
             colActivo.MinimumWidth = 6;
             colActivo.Name = "colActivo";
             colActivo.ReadOnly = true;
@@ -178,12 +195,25 @@ namespace Obligatorio_Presentacion
             btnDesactivar.UseVisualStyleBackColor = true;
             btnDesactivar.Click += BtnDesactivar_Click;
             // 
+            // btnAcceso
+            // 
+            btnAcceso.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnAcceso.Location = new Point(412, 531);
+            btnAcceso.Margin = new Padding(3, 4, 3, 4);
+            btnAcceso.Name = "btnAcceso";
+            btnAcceso.Size = new Size(200, 40);
+            btnAcceso.TabIndex = 7;
+            btnAcceso.Text = "Crear acceso al sistema";
+            btnAcceso.UseVisualStyleBackColor = true;
+            btnAcceso.Click += BtnAcceso_Click;
+            // 
             // FrmClientes
             // 
             AcceptButton = btnBuscar;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(983, 587);
+            Controls.Add(btnAcceso);
             Controls.Add(btnDesactivar);
             Controls.Add(btnModificar);
             Controls.Add(btnNuevo);
@@ -216,5 +246,6 @@ namespace Obligatorio_Presentacion
         private Button btnNuevo;
         private Button btnModificar;
         private Button btnDesactivar;
+        private Button btnAcceso;
     }
 }

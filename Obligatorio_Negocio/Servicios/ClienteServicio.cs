@@ -7,10 +7,12 @@ namespace Obligatorio_Negocio;
 public class ClienteServicio : IClienteServicio
 {
     private IClienteRepositorio _repositorio;
+    private IContratacionRepositorio _contratacionRepositorio;
 
     public ClienteServicio()
     {
-        _repositorio = new ClienteArchivo(); 
+        _repositorio = new ClienteDb();
+        _contratacionRepositorio = new ContratacionDb();
     }
 
     public int Registrar(Cliente cliente)
@@ -19,6 +21,8 @@ public class ClienteServicio : IClienteServicio
 
         if (_repositorio.ExisteDocumento(cliente.Identificacion, null))
             throw new ReglaNegocioException("Ya existe un cliente con ese documento/RUT.");
+        if (_repositorio.ExisteEmail(cliente.Email, null))
+            throw new ReglaNegocioException("Ya existe un cliente con ese email.");
 
         cliente.Activo = true;
         cliente.Id = _repositorio.Alta(cliente);
@@ -50,6 +54,8 @@ public class ClienteServicio : IClienteServicio
 
         if (_repositorio.ExisteDocumento(cliente.Identificacion, cliente.Id))
             throw new ReglaNegocioException("Ya existe otro cliente con ese documento/RUT.");
+        if (_repositorio.ExisteEmail(cliente.Email, cliente.Id))
+            throw new ReglaNegocioException("Ya existe otro cliente con ese email.");
 
         _repositorio.Modificar(cliente);
     }
@@ -60,7 +66,8 @@ public class ClienteServicio : IClienteServicio
         if (!cliente.Activo)
             throw new EstadoInvalidoException("El cliente ya está desactivado.");
 
-        
+        if (_contratacionRepositorio.ClienteTieneContratacionesSinDevolver(id))
+            throw new ReglaNegocioException("No se puede desactivar: el cliente tiene contrataciones sin devolver.");
 
         _repositorio.Desactivar(id);
     }
