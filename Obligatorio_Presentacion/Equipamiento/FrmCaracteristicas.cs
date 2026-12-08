@@ -3,7 +3,7 @@ using Obligatorio_Negocio;
 
 namespace Obligatorio_Presentacion
 {
-    // Catálogo de características (Potencia, Lúmenes, Largo, etc.)
+    // Catálogo de características (Potencia, Luminosidad, Largo, etc.)
     public partial class FrmCaracteristicas : Form
     {
         private ICatalogoServicio<Caracteristica> _caracteristicaServicio = new CaracteristicaServicio();
@@ -22,6 +22,14 @@ namespace Obligatorio_Presentacion
             {
                 dgvCaracteristicas.DataSource = null;
                 dgvCaracteristicas.DataSource = _caracteristicaServicio.ObtenerTodos();
+                // La columna Unidad aparece primero (es de la clase hija); se ordenan: Id, Nombre, Unidad
+                if (dgvCaracteristicas.Columns.Contains("Unidad"))
+                {
+                    dgvCaracteristicas.Columns["Id"].DisplayIndex = 0;
+                    dgvCaracteristicas.Columns["Nombre"].DisplayIndex = 1;
+                    dgvCaracteristicas.Columns["Unidad"].DisplayIndex = 2;
+                    dgvCaracteristicas.Columns["Unidad"].HeaderText = "Unidad de medida";
+                }
             }
             catch (Exception ex)
             {
@@ -33,6 +41,7 @@ namespace Obligatorio_Presentacion
         {
             _caracteristicaEnEdicion = null;
             txtNombre.Text = string.Empty;
+            txtUnidad.Text = string.Empty;
             grpDatos.Text = "Nueva característica";
         }
 
@@ -43,6 +52,7 @@ namespace Obligatorio_Presentacion
 
             _caracteristicaEnEdicion = (Caracteristica)dgvCaracteristicas.Rows[e.RowIndex].DataBoundItem;
             txtNombre.Text = _caracteristicaEnEdicion.Nombre;
+            txtUnidad.Text = _caracteristicaEnEdicion.Unidad;
             grpDatos.Text = "Modificar característica";
         }
 
@@ -55,7 +65,7 @@ namespace Obligatorio_Presentacion
         {
             try
             {
-                Caracteristica caracteristica = new Caracteristica { Nombre = txtNombre.Text };
+                Caracteristica caracteristica = new Caracteristica { Nombre = txtNombre.Text, Unidad = txtUnidad.Text };
 
                 if (_caracteristicaEnEdicion == null)
                 {
