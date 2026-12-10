@@ -28,9 +28,6 @@ namespace Obligatorio_Presentacion
             {
                 Text = "Registrarme como cliente";
                 btnGuardar.Text = "Registrarme";
-                btnGuardar.Location = new Point(btnGuardar.Left, 405);
-                btnCancelar.Location = new Point(btnCancelar.Left, 405);
-                ClientSize = new Size(ClientSize.Width, 450);
             }
             else
             {
