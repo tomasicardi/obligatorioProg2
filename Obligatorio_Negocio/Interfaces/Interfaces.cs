@@ -5,7 +5,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// Inicio de sesión, registro de clientes y permisos por rol
+
 public interface IAutenticacionServicio
 {
     Usuario IniciarSesion(string usuario, string contrasena);
@@ -15,7 +15,7 @@ public interface IAutenticacionServicio
     bool TienePermiso(RolUsuario rol, Funcionalidad funcionalidad);
 }
 
-// CU01 a CU04
+
 public interface IClienteServicio
 {
     int Registrar(Cliente cliente);
@@ -25,7 +25,7 @@ public interface IClienteServicio
     void Desactivar(int id);
 }
 
-// CU05
+
 public interface IDepositoServicio
 {
     int Alta(Deposito deposito);
@@ -34,7 +34,7 @@ public interface IDepositoServicio
     List<Deposito> ObtenerTodos();
 }
 
-// CU06
+
 public interface ITipoEquipamientoServicio
 {
     int Alta(TipoEquipamiento tipo, List<int> caracteristicaIds);
@@ -43,7 +43,7 @@ public interface ITipoEquipamientoServicio
     List<TipoEquipamiento> ObtenerTodos();
 }
 
-// CU31: características, tipos de evento, tipos de incidencia y modalidades
+
 public interface ICatalogoServicio<T>
 {
     int Alta(T item);
@@ -52,7 +52,7 @@ public interface ICatalogoServicio<T>
     List<T> ObtenerTodos();
 }
 
-// CU28
+
 public interface ITarifaServicio
 {
     int Alta(Tarifa tarifa);
@@ -61,7 +61,7 @@ public interface ITarifaServicio
     Tarifa ObtenerVigente(int tipoId, Cliente cliente, TipoEvento evento, int dias, DateTime fecha);
 }
 
-// CU07, CU08, CU09 y CU30
+
 public interface IEquipamientoServicio
 {
     int RegistrarUnidad(Unidad unidad);
@@ -76,7 +76,7 @@ public interface IEquipamientoServicio
     List<Mantenimiento> BuscarMantenimientos(int? unidadId, bool soloAbiertos);
 }
 
-// CU12 (solo consulta)
+
 public interface IDisponibilidadServicio
 {
     int ObtenerDisponible(int tipoId, DateTime desde, DateTime hasta);
@@ -84,7 +84,7 @@ public interface IDisponibilidadServicio
     List<Unidad> ObtenerUnidadesLibres(int tipoId, DateTime desde, DateTime hasta);
 }
 
-// CU10, CU11, CU13, CU14, CU15 y CU16
+
 public interface ISolicitudServicio
 {
     int Registrar(Solicitud solicitud);
@@ -96,7 +96,7 @@ public interface ISolicitudServicio
     void Cancelar(int solicitudId);
 }
 
-// CU17, CU18 y CU29
+
 public interface IContratacionServicio
 {
     Contratacion ObtenerPorId(int id);
@@ -108,13 +108,13 @@ public interface IContratacionServicio
     void RegistrarEntrega(int contratacionId, Entrega entrega);
 }
 
-// CU19 y CU20
+
 public interface IDevolucionServicio
 {
     int Registrar(int contratacionId, Devolucion devolucion);
 }
 
-// CU21 y CU22
+
 public interface IPagoServicio
 {
     int Registrar(int contratacionId, Pago pago);
@@ -122,7 +122,7 @@ public interface IPagoServicio
     List<Pago> ObtenerPagos(int contratacionId);
 }
 
-// CU23 a CU27 (solo lectura)
+
 public interface IReporteServicio
 {
     List<ReporteMasAlquilado> MasAlquilado(DateTime desde, DateTime hasta);

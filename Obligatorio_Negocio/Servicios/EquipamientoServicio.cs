@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU07, CU08, CU09 y CU30
+
 public class EquipamientoServicio : IEquipamientoServicio
 {
     private IUnidadRepositorio _unidadRepositorio;
@@ -21,7 +21,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         _mantenimientoRepositorio = new MantenimientoDb();
     }
 
-    // ---------------- Unidades (equipos individualizados) ----------------
+    
 
     public int RegistrarUnidad(Unidad unidad)
     {
@@ -45,7 +45,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         if (_unidadRepositorio.ExisteCodigoSerie(unidad.CodigoSerie, unidad.Id))
             throw new ReglaNegocioException("Ya existe otra unidad con ese código de serie.");
 
-        // Mientras está comprometida en un alquiler no se puede cambiar de tipo ni de depósito
+        
         bool comprometida = anterior.Estado == EstadoUnidad.Reservado
             || anterior.Estado == EstadoUnidad.EnPreparacion
             || anterior.Estado == EstadoUnidad.Alquilado;
@@ -68,9 +68,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         return _unidadRepositorio.Buscar(tipoId, depositoId, estado);
     }
 
-    // A mano solo se puede pasar a Disponible o Fuera de servicio.
-    // Reservado, En preparación y Alquilado los asignan las contrataciones;
-    // En mantenimiento se asigna registrando un mantenimiento.
+   
     public void CambiarEstado(int unidadId, EstadoUnidad nuevo)
     {
         Unidad unidad = ObtenerUnidad(unidadId);
@@ -92,9 +90,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         _unidadRepositorio.CambiarEstado(unidadId, unidad.Estado);
     }
 
-    // ---------------- Stock (elementos por cantidad) ----------------
 
-    // Fija la cantidad total que hay de un tipo en un depósito
     public void AjustarStock(int depositoId, int tipoId, int cantidad)
     {
         if (cantidad < 0)
@@ -118,9 +114,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         return _stockRepositorio.ObtenerTodos();
     }
 
-    // ---------------- Mantenimiento (CU30) ----------------
 
-    // La unidad pasa a En mantenimiento
     public int RegistrarMantenimiento(Mantenimiento mantenimiento)
     {
         if (mantenimiento == null || mantenimiento.Unidad == null)
@@ -146,7 +140,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         return mantenimiento.Id;
     }
 
-    // La unidad vuelve a Disponible si quedó operativa; si no, queda Fuera de servicio
+    
     public void FinalizarMantenimiento(int mantenimientoId, DateTime fin, string trabajo, string resultado,
                                        decimal costo, bool quedaOperativa)
     {
@@ -182,7 +176,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         return _mantenimientoRepositorio.Buscar(unidadId, soloAbiertos);
     }
 
-    // ---------------- Validaciones ----------------
+   
 
     private void ValidarUnidad(Unidad unidad)
     {
@@ -212,7 +206,7 @@ public class EquipamientoServicio : IEquipamientoServicio
         ValidarValores(unidad);
     }
 
-    // Los valores tienen que ser de características que el tipo tiene asignadas
+    
     private void ValidarValores(Unidad unidad)
     {
         unidad.Valores = unidad.Valores.Where(v => !string.IsNullOrWhiteSpace(v.Valor)).ToList();

@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU17, CU18 y CU29
+
 public class ContratacionServicio : IContratacionServicio
 {
     private IContratacionRepositorio _repositorio;
@@ -36,7 +36,7 @@ public class ContratacionServicio : IContratacionServicio
         return _disponibilidadServicio.ObtenerUnidadesLibres(tipoId, contratacion.FechaDesde, contratacion.FechaHasta);
     }
 
-    // CU17: se eligen las unidades concretas de un tipo individualizable
+    
     public void AsignarUnidades(int contratacionId, int tipoId, List<int> unidadIds)
     {
         Contratacion contratacion = ObtenerPorId(contratacionId);
@@ -65,7 +65,7 @@ public class ContratacionServicio : IContratacionServicio
         _repositorio.AsignarUnidades(contratacionId, ids, DateTime.Today);
     }
 
-    // Las unidades asignadas pasan de Reservado a En preparación
+    
     public void IniciarPreparacion(int contratacionId)
     {
         Contratacion contratacion = ObtenerPorId(contratacionId);
@@ -80,7 +80,7 @@ public class ContratacionServicio : IContratacionServicio
         _repositorio.CambiarEstadoUnidadesAsignadas(contratacionId, EstadoUnidad.EnPreparacion);
     }
 
-    // CU18: la unidad con problemas se reemplaza por otra libre del mismo tipo
+    
     public void SustituirUnidad(int contratacionId, int unidadAnteriorId, int unidadNuevaId, string motivo,
                                 EstadoUnidad estadoUnidadAnterior)
     {
@@ -111,7 +111,7 @@ public class ContratacionServicio : IContratacionServicio
         _repositorio.SustituirUnidad(contratacionId, unidadAnteriorId, unidadNuevaId, motivo.Trim(),
                                      estadoUnidadAnterior, DateTime.Today);
 
-        // Si la unidad que se sacó queda en mantenimiento, se le abre un mantenimiento correctivo
+        
         if (estadoUnidadAnterior == EstadoUnidad.EnMantenimiento)
         {
             _mantenimientoRepositorio.Alta(new Mantenimiento
@@ -124,7 +124,7 @@ public class ContratacionServicio : IContratacionServicio
         }
     }
 
-    // CU29: solo se entrega si todas las unidades individualizadas ya están asignadas
+    
     public void RegistrarEntrega(int contratacionId, Entrega entrega)
     {
         Contratacion contratacion = ObtenerPorId(contratacionId);
@@ -153,7 +153,7 @@ public class ContratacionServicio : IContratacionServicio
             throw new EstadoInvalidoException("El equipamiento de esta contratación ya fue entregado.");
     }
 
-    // La tabla asignacion no permite asignar la misma unidad dos veces el mismo día a la misma contratación
+    
     private void ValidarQueNoSeAsignoHoy(Contratacion contratacion, int unidadId)
     {
         bool yaAsignadaHoy = contratacion.Items.SelectMany(i => i.Asignaciones)

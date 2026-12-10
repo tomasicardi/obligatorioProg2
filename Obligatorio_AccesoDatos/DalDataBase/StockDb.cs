@@ -11,7 +11,7 @@ public class StockDb : IStockRepositorio
         "JOIN deposito d ON d.id_deposito = s.id_deposito " +
         "JOIN tipo_equipo t ON t.id_tipo_equipo = s.id_tipo_equipo ";
 
-    // Si ya hay stock de ese tipo en el depósito lo actualiza; si no, lo crea
+    
     public void Guardar(StockDeposito stock)
     {
         string query = "IF EXISTS (SELECT 1 FROM stock_deposito WHERE id_deposito = @DepositoId AND id_tipo_equipo = @TipoId) " +
@@ -36,7 +36,7 @@ public class StockDb : IStockRepositorio
         return Consultar(SELECT_STOCK + "WHERE d.activo = 1 ORDER BY d.nombre, t.nombre");
     }
 
-    // Ordenado de mayor a menor cantidad (se usa para descontar faltantes)
+    
     public List<StockDeposito> ObtenerPorTipo(int tipoId)
     {
         return Consultar(SELECT_STOCK + "WHERE s.id_tipo_equipo = @TipoId ORDER BY s.cantidad DESC",

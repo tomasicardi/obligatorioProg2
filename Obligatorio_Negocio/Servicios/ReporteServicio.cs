@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU23 a CU27 - Solo lectura
+
 public class ReporteServicio : IReporteServicio
 {
     private IReporteRepositorio _repositorio;

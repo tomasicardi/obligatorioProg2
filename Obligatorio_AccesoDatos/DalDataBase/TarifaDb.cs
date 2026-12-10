@@ -58,7 +58,7 @@ public class TarifaDb : ITarifaRepositorio
             new SqlParameter("@Fecha", fecha.Date));
     }
 
-    // Las tarifas no se borran: se les pone fecha de fin
+    
     public void CerrarVigencia(int tarifaId, DateTime hasta)
     {
         DatosHelper.EjecutarComando("UPDATE tarifa SET vigente_hasta = @Hasta WHERE id_tarifa = @Id",

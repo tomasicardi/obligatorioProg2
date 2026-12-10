@@ -23,7 +23,7 @@ public class AutenticacionServicio : IAutenticacionServicio
 
         Usuario encontrado = _usuarioRepositorio.ObtenerPorNombreUsuario(usuario.Trim());
 
-        // Mismo mensaje si no existe el usuario o si la contraseña está mal
+       
         if (encontrado == null || encontrado.PasswordHash != Hashear(contrasena))
             throw new CredencialesInvalidasException("Usuario o contraseña incorrectos.");
         if (!encontrado.Activo)
@@ -34,7 +34,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         return encontrado;
     }
 
-    // El cliente se registra solo desde la pantalla de inicio: se crean el cliente y su usuario
+    
     public int RegistrarCliente(Cliente cliente, string usuario, string contrasena)
     {
         if (cliente == null)
@@ -58,7 +58,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         return _usuarioRepositorio.AltaConCliente(nuevo, cliente);
     }
 
-    // El administrador le crea el acceso a un cliente que ya existe
+    
     public int CrearAccesoCliente(int clienteId, string usuario, string contrasena)
     {
         Cliente cliente = _clienteRepositorio.ObtenerPorId(clienteId);
@@ -86,7 +86,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         return _usuarioRepositorio.ObtenerPorCliente(clienteId) != null;
     }
 
-    // El administrador puede todo. El cliente solo sus solicitudes, sus contrataciones y sus pagos.
+    
     public bool TienePermiso(RolUsuario rol, Funcionalidad funcionalidad)
     {
         if (rol == RolUsuario.Administrador)
@@ -110,7 +110,7 @@ public class AutenticacionServicio : IAutenticacionServicio
             throw new ReglaNegocioException("Ese nombre de usuario ya está en uso.");
     }
 
-    // La contraseña nunca se guarda: se guarda su hash SHA-256
+    
     public static string Hashear(string texto)
     {
         using (SHA256 sha = SHA256.Create())

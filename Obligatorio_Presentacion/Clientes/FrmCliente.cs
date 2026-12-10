@@ -154,5 +154,10 @@ namespace Obligatorio_Presentacion
             DialogResult = DialogResult.Cancel;
             Close();
         }
+
+        private void grpAcceso_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

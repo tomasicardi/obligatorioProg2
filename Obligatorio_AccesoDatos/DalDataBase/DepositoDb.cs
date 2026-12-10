@@ -30,7 +30,7 @@ public class DepositoDb : IDepositoRepositorio
         return lista.FirstOrDefault();
     }
 
-    // Solo los activos (los dados de baja no se muestran)
+    
     public List<Deposito> ObtenerTodos()
     {
         return Consultar("SELECT id_deposito, nombre, direccion, activo FROM deposito WHERE activo = 1 ORDER BY nombre", null);

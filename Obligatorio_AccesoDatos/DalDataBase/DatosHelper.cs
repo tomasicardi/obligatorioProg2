@@ -3,11 +3,10 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_AccesoDatos;
 
-// Métodos comunes para leer columnas que pueden venir en NULL
-// y para convertir los textos de la base en enum.
+
 internal static class DatosHelper
 {
-    // Ejecuta un INSERT, UPDATE o DELETE de una sola consulta
+    
     public static int EjecutarComando(string query, params SqlParameter[] parametros)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -25,7 +24,7 @@ internal static class DatosHelper
         }
     }
 
-    // Ejecuta una consulta que devuelve un solo valor (COUNT, SUM, el Id nuevo, etc.)
+    
     public static int EjecutarEscalar(string query, params SqlParameter[] parametros)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -64,7 +63,7 @@ internal static class DatosHelper
         return reader.IsDBNull(columna) ? null : reader.GetDecimal(columna);
     }
 
-    // En la base los booleanos se guardan como integer (0 o 1)
+    
     public static bool LeerBool(SqlDataReader reader, int columna)
     {
         return reader.GetInt32(columna) == 1;

@@ -5,7 +5,7 @@ namespace Obligatorio_AccesoDatos;
 
 public class ContratacionDb : IContratacionRepositorio
 {
-    // Crea la contratación con sus ítems y deja la solicitud ACEPTADA, todo en una transacción
+    
     public int Crear(Contratacion contratacion)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -140,7 +140,7 @@ public class ContratacionDb : IContratacionRepositorio
         return lista;
     }
 
-    // Cantidad de un tipo comprometida en contrataciones aceptadas, sin devolver, que se superponen con el período
+    
     public int ObtenerCantidadComprometida(int tipoId, DateTime desde, DateTime hasta)
     {
         string query = "SELECT ISNULL(SUM(i.cantidad), 0) FROM item_contratacion i " +
@@ -164,7 +164,7 @@ public class ContratacionDb : IContratacionRepositorio
         return DatosHelper.EjecutarEscalar(query, new SqlParameter("@ClienteId", clienteId)) > 0;
     }
 
-    // Guarda las asignaciones y pasa las unidades a Reservado, todo junto
+    
     public void AsignarUnidades(int contratacionId, List<int> unidadIds, DateTime fecha)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -192,7 +192,7 @@ public class ContratacionDb : IContratacionRepositorio
         }
     }
 
-    // La asignación anterior queda no vigente con el motivo, y la unidad nueva toma su lugar y su estado
+    
     public void SustituirUnidad(int contratacionId, int unidadAnteriorId, int unidadNuevaId, string motivo,
                                 EstadoUnidad estadoUnidadAnterior, DateTime fecha)
     {
@@ -243,7 +243,7 @@ public class ContratacionDb : IContratacionRepositorio
             new SqlParameter("@Id", contratacionId));
     }
 
-    // Guarda la entrega y pasa las unidades asignadas a Alquilado, todo junto
+    
     public void RegistrarEntrega(int contratacionId, Entrega entrega)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -284,7 +284,7 @@ public class ContratacionDb : IContratacionRepositorio
         }
     }
 
-    // Cancela la solicitud de la contratación y libera las unidades asignadas, todo junto
+    
     public void Cancelar(int contratacionId)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -322,7 +322,7 @@ public class ContratacionDb : IContratacionRepositorio
         }
     }
 
-    // ---------------- Métodos auxiliares ----------------
+    
 
     private void InsertarAsignacion(int contratacionId, int unidadId, DateTime fecha, SqlConnection connection, SqlTransaction transaccion)
     {
@@ -371,7 +371,7 @@ public class ContratacionDb : IContratacionRepositorio
         reader.Close();
     }
 
-    // Cada asignación se agrega al ítem del mismo tipo de equipo
+    
     private void CargarAsignaciones(Contratacion contratacion, SqlConnection connection)
     {
         string query = "SELECT e.id_equipo, e.codigo_serie, e.marca, e.modelo, e.id_estado, " +

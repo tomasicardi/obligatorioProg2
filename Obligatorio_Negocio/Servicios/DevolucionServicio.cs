@@ -3,12 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU19 y CU20
-// Cada unidad devuelta sin problemas vuelve a Disponible. Según la incidencia:
-//   Daño o Requiere mantenimiento -> En mantenimiento (y se abre un mantenimiento correctivo)
-//   Faltante                      -> Fuera de servicio
-// En los elementos por cantidad, los daños y faltantes se descuentan del stock.
-// Si la incidencia tiene un cargo, queda asociado a la contratación.
+
 public class DevolucionServicio : IDevolucionServicio
 {
     private IDevolucionRepositorio _repositorio;
@@ -134,7 +129,7 @@ public class DevolucionServicio : IDevolucionServicio
             AgregarDescuentoDeStock(item.Tipo, incidencia.Cantidad, descuentos);
     }
 
-    // Se descuenta primero del depósito que tiene más stock de ese tipo
+    
     private void AgregarDescuentoDeStock(TipoEquipamiento tipo, int cantidad, List<StockDeposito> descuentos)
     {
         int restante = cantidad;

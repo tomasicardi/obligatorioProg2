@@ -36,7 +36,7 @@ public class TipoEquipamientoDb : ITipoEquipamientoRepositorio
         return Consultar(SELECT_TIPO + "WHERE id_tipo_equipo = @Id", id).FirstOrDefault();
     }
 
-    // Solo los activos
+    
     public List<TipoEquipamiento> ObtenerTodos()
     {
         return Consultar(SELECT_TIPO + "WHERE activo = 1 ORDER BY nombre", null);
@@ -81,7 +81,7 @@ public class TipoEquipamientoDb : ITipoEquipamientoRepositorio
         return lista;
     }
 
-    // Borra las características anteriores del tipo y guarda las nuevas, todo junto
+    
     public void GuardarCaracteristicas(int tipoId, List<int> caracteristicaIds)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -118,7 +118,7 @@ public class TipoEquipamientoDb : ITipoEquipamientoRepositorio
         }
     }
 
-    // Está en uso si tiene equipos, stock o aparece en alguna solicitud
+    
     public bool EstaEnUso(int tipoId)
     {
         string query = "SELECT (SELECT COUNT(*) FROM equipo WHERE id_tipo_equipo = @Id) + " +

@@ -5,7 +5,7 @@ namespace Obligatorio_AccesoDatos;
 
 public class SolicitudDb : ISolicitudRepositorio
 {
-    // Guarda la solicitud con el equipamiento pedido, todo junto
+    
     public int Alta(Solicitud solicitud)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -130,7 +130,7 @@ public class SolicitudDb : ISolicitudRepositorio
                 connection.Close();
         }
 
-        // El cliente completo (Particular, Empresa u Organizacion) se necesita para calcular la tarifa
+        
         solicitud.Cliente = new ClienteDb().ObtenerPorId(clienteId);
         return solicitud;
     }
@@ -193,7 +193,7 @@ public class SolicitudDb : ISolicitudRepositorio
         command.Parameters.AddWithValue("@Estado", (int)solicitud.Estado);
     }
 
-    // Reemplaza el equipamiento pedido por el de la solicitud
+    
     private void GuardarItems(Solicitud solicitud, SqlConnection connection, SqlTransaction transaccion)
     {
         SqlCommand borrar = new SqlCommand("DELETE FROM solicitud_tipo_equipo WHERE id_solicitud = @Id", connection, transaccion);

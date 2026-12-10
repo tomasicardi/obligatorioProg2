@@ -1,6 +1,6 @@
 ﻿namespace Obligatorio_Entidades;
 
-// Clase base de los catálogos simples (un Id y un nombre)
+
 public abstract class ItemCatalogo
 {
     public int Id { get; set; }
@@ -31,7 +31,7 @@ public class TipoEvento : ItemCatalogo
 
 public class TipoIncidencia : ItemCatalogo
 {
-    // Id fijos de la tabla tipo_incidencia (los carga el script de creación)
+    
     public const int DANIO = 1;
     public const int FALTANTE = 2;
     public const int REQUIERE_MANTENIMIENTO = 3;

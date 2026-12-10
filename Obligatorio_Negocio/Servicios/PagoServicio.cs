@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU21 y CU22 - Saldo = importe de los ítems + cargos adicionales - pagos
+
 public class PagoServicio : IPagoServicio
 {
     private IPagoRepositorio _repositorio;

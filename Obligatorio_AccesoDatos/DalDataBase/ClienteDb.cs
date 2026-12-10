@@ -5,7 +5,7 @@ namespace Obligatorio_AccesoDatos;
 
 public class ClienteDb : IClienteRepositorio
 {
-    // Cada cliente está en la tabla cliente y en UNA de las tablas particular, empresa u organizacion
+    
     private const string SELECT_CLIENTE =
         "SELECT c.id_cliente, c.nombre, c.telefono, c.email, c.direccion, c.activo, " +
         "p.nroDocumento, e.nroRut, o.nroRut, o.tipoOrganizacion " +
@@ -38,7 +38,7 @@ public class ClienteDb : IClienteRepositorio
         }
     }
 
-    // También la usa UsuarioDb cuando un cliente se registra solo
+    
     internal static int Insertar(Cliente cliente, SqlConnection connection, SqlTransaction transaccion)
     {
         string query = "INSERT INTO cliente (nombre, telefono, email, direccion, activo) " +
@@ -168,7 +168,7 @@ public class ClienteDb : IClienteRepositorio
         }
     }
 
-    // ---------------- Métodos auxiliares ----------------
+    
 
     private static SqlCommand CrearComandoSubtipo(Cliente cliente, int id, bool esModificacion,
                                                   SqlConnection connection, SqlTransaction transaccion)
@@ -248,7 +248,7 @@ public class ClienteDb : IClienteRepositorio
         }
     }
 
-    // Crea Particular, Empresa u Organizacion según en qué tabla está el cliente
+    
     private static Cliente LeerCliente(SqlDataReader reader)
     {
         Cliente cliente;

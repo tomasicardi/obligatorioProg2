@@ -18,7 +18,7 @@ public class UsuarioDb : IUsuarioRepositorio
         return usuario.Id;
     }
 
-    // Un cliente que se registra solo: se crean el cliente y su usuario en una sola transacción
+    
     public int AltaConCliente(Usuario usuario, Cliente cliente)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);

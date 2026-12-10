@@ -3,8 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// Servicio genérico para los catálogos de id y nombre (CU31).
-// Cada clase hija le pasa su repositorio y el nombre del catálogo para los mensajes.
+
 public abstract class CatalogoServicio<T> : ICatalogoServicio<T> where T : ItemCatalogo
 {
     private ICatalogoRepositorio<T> _repositorio;
@@ -77,7 +76,7 @@ public class TipoIncidenciaServicio : CatalogoServicio<TipoIncidencia>
     {
     }
 
-    // Daño, Faltante y Requiere mantenimiento los usa el sistema en las devoluciones
+    
     public override void Baja(int id)
     {
         if (id == TipoIncidencia.DANIO || id == TipoIncidencia.FALTANTE || id == TipoIncidencia.REQUIERE_MANTENIMIENTO)

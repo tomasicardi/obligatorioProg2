@@ -3,8 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_AccesoDatos;
 
-// Base para los catálogos que solo tienen id y nombre (tipo_evento, modalidad, tipo_incidencia).
-// Cada clase hija indica su tabla, su columna id y cuándo un registro está en uso.
+
 public abstract class CatalogoDb<T> : ICatalogoRepositorio<T> where T : ItemCatalogo, new()
 {
     protected abstract string Tabla { get; }

@@ -23,7 +23,7 @@ public class ItemContratacion
     public decimal PrecioDiario => Tarifa != null ? Tarifa.PrecioDiario : 0;
     public int CantidadAsignada => Asignaciones.Count(a => a.Vigente);
 
-    // Unidades que faltan asignar (solo para equipos individualizados)
+    
     public int CantidadPendiente => Tipo != null && Tipo.Individualizable ? Cantidad - CantidadAsignada : 0;
 
     public decimal CalcularImporte(int dias) => Cantidad * PrecioDiario * dias;
@@ -57,7 +57,7 @@ public class Incidencia
 {
     public int Id { get; set; }
     public TipoIncidencia TipoIncidencia { get; set; }
-    // Para equipos individualizados se indica la unidad; para los de cantidad, el tipo
+    
     public Unidad Unidad { get; set; }
     public TipoEquipamiento Tipo { get; set; }
     public string Descripcion { get; set; }

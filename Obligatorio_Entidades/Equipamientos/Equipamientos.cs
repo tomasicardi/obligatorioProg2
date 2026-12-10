@@ -98,7 +98,7 @@ public class Tarifa
         return true;
     }
 
-    // Cuantas más condiciones tiene una tarifa, más específica es
+    
     public int CantidadCondiciones()
     {
         int cantidad = 0;

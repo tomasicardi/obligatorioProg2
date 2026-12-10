@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU10, CU11, CU13, CU14, CU15 y CU16
+
 public class SolicitudServicio : ISolicitudServicio
 {
     private ISolicitudRepositorio _repositorio;
@@ -35,7 +35,7 @@ public class SolicitudServicio : ISolicitudServicio
         return solicitud.Id;
     }
 
-    // Al modificarla pasa a estado Modificada y se vuelve a verificar la disponibilidad (solo informa)
+    
     public ResultadoDisponibilidad Modificar(Solicitud solicitud)
     {
         Solicitud anterior = ObtenerPorId(solicitud.Id);
@@ -63,7 +63,7 @@ public class SolicitudServicio : ISolicitudServicio
         return _repositorio.Buscar(clienteId, estado);
     }
 
-    // Verifica disponibilidad, fija la tarifa vigente de cada ítem y genera la contratación
+    
     public Contratacion Aceptar(int solicitudId, DateTime desde, DateTime hasta)
     {
         Solicitud solicitud = ObtenerPorId(solicitudId);
@@ -119,7 +119,7 @@ public class SolicitudServicio : ISolicitudServicio
         _repositorio.CambiarEstado(solicitudId, EstadoSolicitud.Rechazada);
     }
 
-    // Si ya fue aceptada, también se cancela la contratación y se liberan las unidades reservadas
+    
     public void Cancelar(int solicitudId)
     {
         Solicitud solicitud = ObtenerPorId(solicitudId);

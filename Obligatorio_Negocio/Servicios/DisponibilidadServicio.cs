@@ -3,9 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU12 - Solo consulta, no modifica nada.
-// Disponible = lo que existe (unidades que se pueden alquilar o stock) - lo comprometido en
-// contrataciones aceptadas, todavía sin devolver, que se superponen con las fechas.
+
 public class DisponibilidadServicio : IDisponibilidadServicio
 {
     private IUnidadRepositorio _unidadRepositorio;

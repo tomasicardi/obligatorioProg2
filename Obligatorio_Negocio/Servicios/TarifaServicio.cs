@@ -3,7 +3,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// CU28 - Las tarifas no se modifican ni se borran: se cierra su vigencia y se crea una nueva
+
 public class TarifaServicio : ITarifaServicio
 {
     private ITarifaRepositorio _repositorio;
@@ -49,8 +49,7 @@ public class TarifaServicio : ITarifaServicio
         return _repositorio.ObtenerPorTipo(tipoId);
     }
 
-    // De las tarifas que aplican, se elige la más específica (la que tiene más condiciones).
-    // Si empatan, la que empezó a regir más recientemente.
+
     public Tarifa ObtenerVigente(int tipoId, Cliente cliente, TipoEvento evento, int dias, DateTime fecha)
     {
         List<Tarifa> aplicables = _repositorio.ObtenerVigentes(tipoId, fecha)

@@ -1,6 +1,6 @@
 ﻿namespace Obligatorio_Entidades;
 
-// Los valores coinciden con los id de la tabla estado_equipo
+
 public enum EstadoUnidad
 {
     Disponible = 1,
@@ -18,7 +18,7 @@ public enum TipoCliente
     Organizacion
 }
 
-// Los valores coinciden con los id de la tabla estado_solicitud
+
 public enum EstadoSolicitud
 {
     Pendiente = 1,

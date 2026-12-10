@@ -57,121 +57,128 @@ namespace Obligatorio_Presentacion
             // lblTipo
             // 
             lblTipo.AutoSize = true;
-            lblTipo.Location = new Point(20, 23);
+            lblTipo.Location = new Point(23, 31);
             lblTipo.Name = "lblTipo";
-            lblTipo.Size = new Size(104, 15);
+            lblTipo.Size = new Size(111, 20);
             lblTipo.TabIndex = 0;
             lblTipo.Text = "Tipo de cliente:";
             // 
             // cboTipo
             // 
             cboTipo.DropDownStyle = ComboBoxStyle.DropDownList;
-            cboTipo.Location = new Point(150, 20);
+            cboTipo.Location = new Point(171, 27);
+            cboTipo.Margin = new Padding(3, 4, 3, 4);
             cboTipo.Name = "cboTipo";
-            cboTipo.Size = new Size(240, 23);
+            cboTipo.Size = new Size(274, 28);
             cboTipo.TabIndex = 1;
             cboTipo.SelectedIndexChanged += CboTipo_SelectedIndexChanged;
             // 
             // lblNombre
             // 
             lblNombre.AutoSize = true;
-            lblNombre.Location = new Point(20, 58);
+            lblNombre.Location = new Point(23, 77);
             lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(48, 15);
+            lblNombre.Size = new Size(67, 20);
             lblNombre.TabIndex = 2;
             lblNombre.Text = "Nombre:";
             // 
             // txtNombre
             // 
-            txtNombre.Location = new Point(150, 55);
+            txtNombre.Location = new Point(171, 73);
+            txtNombre.Margin = new Padding(3, 4, 3, 4);
             txtNombre.MaxLength = 50;
             txtNombre.Name = "txtNombre";
-            txtNombre.Size = new Size(240, 23);
+            txtNombre.Size = new Size(274, 27);
             txtNombre.TabIndex = 3;
             // 
             // lblTelefono
             // 
             lblTelefono.AutoSize = true;
-            lblTelefono.Location = new Point(20, 93);
+            lblTelefono.Location = new Point(23, 124);
             lblTelefono.Name = "lblTelefono";
-            lblTelefono.Size = new Size(60, 15);
+            lblTelefono.Size = new Size(70, 20);
             lblTelefono.TabIndex = 4;
             lblTelefono.Text = "Teléfono:";
             // 
             // txtTelefono
             // 
-            txtTelefono.Location = new Point(150, 90);
+            txtTelefono.Location = new Point(171, 120);
+            txtTelefono.Margin = new Padding(3, 4, 3, 4);
             txtTelefono.MaxLength = 15;
             txtTelefono.Name = "txtTelefono";
-            txtTelefono.Size = new Size(240, 23);
+            txtTelefono.Size = new Size(274, 27);
             txtTelefono.TabIndex = 5;
             // 
             // lblEmail
             // 
             lblEmail.AutoSize = true;
-            lblEmail.Location = new Point(20, 128);
+            lblEmail.Location = new Point(23, 171);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(41, 15);
+            lblEmail.Size = new Size(49, 20);
             lblEmail.TabIndex = 6;
             lblEmail.Text = "Email:";
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(150, 125);
+            txtEmail.Location = new Point(171, 167);
+            txtEmail.Margin = new Padding(3, 4, 3, 4);
             txtEmail.MaxLength = 50;
             txtEmail.Name = "txtEmail";
-            txtEmail.Size = new Size(240, 23);
+            txtEmail.Size = new Size(274, 27);
             txtEmail.TabIndex = 7;
             // 
             // lblDireccion
             // 
             lblDireccion.AutoSize = true;
-            lblDireccion.Location = new Point(20, 163);
+            lblDireccion.Location = new Point(23, 217);
             lblDireccion.Name = "lblDireccion";
-            lblDireccion.Size = new Size(67, 15);
+            lblDireccion.Size = new Size(75, 20);
             lblDireccion.TabIndex = 8;
             lblDireccion.Text = "Dirección:";
             // 
             // txtDireccion
             // 
-            txtDireccion.Location = new Point(150, 160);
+            txtDireccion.Location = new Point(171, 213);
+            txtDireccion.Margin = new Padding(3, 4, 3, 4);
             txtDireccion.MaxLength = 60;
             txtDireccion.Name = "txtDireccion";
-            txtDireccion.Size = new Size(240, 23);
+            txtDireccion.Size = new Size(274, 27);
             txtDireccion.TabIndex = 9;
             // 
             // lblDocumento
             // 
             lblDocumento.AutoSize = true;
-            lblDocumento.Location = new Point(20, 198);
+            lblDocumento.Location = new Point(23, 264);
             lblDocumento.Name = "lblDocumento";
-            lblDocumento.Size = new Size(67, 15);
+            lblDocumento.Size = new Size(90, 20);
             lblDocumento.TabIndex = 10;
             lblDocumento.Text = "Documento:";
             // 
             // txtDocumento
             // 
-            txtDocumento.Location = new Point(150, 195);
+            txtDocumento.Location = new Point(171, 260);
+            txtDocumento.Margin = new Padding(3, 4, 3, 4);
             txtDocumento.MaxLength = 12;
             txtDocumento.Name = "txtDocumento";
-            txtDocumento.Size = new Size(240, 23);
+            txtDocumento.Size = new Size(274, 27);
             txtDocumento.TabIndex = 11;
             // 
             // lblTipoOrganizacion
             // 
             lblTipoOrganizacion.AutoSize = true;
-            lblTipoOrganizacion.Location = new Point(20, 233);
+            lblTipoOrganizacion.Location = new Point(23, 311);
             lblTipoOrganizacion.Name = "lblTipoOrganizacion";
-            lblTipoOrganizacion.Size = new Size(136, 15);
+            lblTipoOrganizacion.Size = new Size(153, 20);
             lblTipoOrganizacion.TabIndex = 12;
             lblTipoOrganizacion.Text = "Tipo de organización:";
             // 
             // txtTipoOrganizacion
             // 
-            txtTipoOrganizacion.Location = new Point(150, 230);
+            txtTipoOrganizacion.Location = new Point(171, 307);
+            txtTipoOrganizacion.Margin = new Padding(3, 4, 3, 4);
             txtTipoOrganizacion.MaxLength = 30;
             txtTipoOrganizacion.Name = "txtTipoOrganizacion";
-            txtTipoOrganizacion.Size = new Size(240, 23);
+            txtTipoOrganizacion.Size = new Size(274, 27);
             txtTipoOrganizacion.TabIndex = 13;
             // 
             // grpAcceso
@@ -182,71 +189,78 @@ namespace Obligatorio_Presentacion
             grpAcceso.Controls.Add(txtContrasena);
             grpAcceso.Controls.Add(lblRepetir);
             grpAcceso.Controls.Add(txtRepetir);
-            grpAcceso.Location = new Point(20, 265);
+            grpAcceso.Location = new Point(23, 342);
+            grpAcceso.Margin = new Padding(3, 4, 3, 4);
             grpAcceso.Name = "grpAcceso";
-            grpAcceso.Size = new Size(370, 125);
+            grpAcceso.Padding = new Padding(3, 4, 3, 4);
+            grpAcceso.Size = new Size(423, 166);
             grpAcceso.TabIndex = 14;
             grpAcceso.TabStop = false;
             grpAcceso.Text = "Datos para ingresar al sistema";
+            grpAcceso.Enter += grpAcceso_Enter;
             // 
             // lblUsuario
             // 
             lblUsuario.AutoSize = true;
-            lblUsuario.Location = new Point(15, 28);
+            lblUsuario.Location = new Point(17, 37);
             lblUsuario.Name = "lblUsuario";
-            lblUsuario.Size = new Size(54, 15);
+            lblUsuario.Size = new Size(62, 20);
             lblUsuario.TabIndex = 0;
             lblUsuario.Text = "Usuario:";
             // 
             // txtUsuario
             // 
-            txtUsuario.Location = new Point(130, 25);
+            txtUsuario.Location = new Point(149, 33);
+            txtUsuario.Margin = new Padding(3, 4, 3, 4);
             txtUsuario.MaxLength = 30;
             txtUsuario.Name = "txtUsuario";
-            txtUsuario.Size = new Size(225, 23);
+            txtUsuario.Size = new Size(257, 27);
             txtUsuario.TabIndex = 1;
             // 
             // lblContrasena
             // 
             lblContrasena.AutoSize = true;
-            lblContrasena.Location = new Point(15, 61);
+            lblContrasena.Location = new Point(17, 81);
             lblContrasena.Name = "lblContrasena";
-            lblContrasena.Size = new Size(73, 15);
+            lblContrasena.Size = new Size(86, 20);
             lblContrasena.TabIndex = 2;
             lblContrasena.Text = "Contraseña:";
             // 
             // txtContrasena
             // 
-            txtContrasena.Location = new Point(130, 58);
+            txtContrasena.Location = new Point(149, 77);
+            txtContrasena.Margin = new Padding(3, 4, 3, 4);
             txtContrasena.MaxLength = 50;
             txtContrasena.Name = "txtContrasena";
-            txtContrasena.Size = new Size(225, 23);
+            txtContrasena.Size = new Size(257, 27);
             txtContrasena.TabIndex = 3;
             txtContrasena.UseSystemPasswordChar = true;
             // 
             // lblRepetir
             // 
             lblRepetir.AutoSize = true;
-            lblRepetir.Location = new Point(15, 94);
+            lblRepetir.Location = new Point(17, 125);
             lblRepetir.Name = "lblRepetir";
-            lblRepetir.Size = new Size(123, 15);
+            lblRepetir.Size = new Size(136, 20);
             lblRepetir.TabIndex = 4;
             lblRepetir.Text = "Repetir contraseña:";
             // 
             // txtRepetir
             // 
-            txtRepetir.Location = new Point(130, 91);
+            txtRepetir.Location = new Point(149, 121);
+            txtRepetir.Margin = new Padding(3, 4, 3, 4);
             txtRepetir.MaxLength = 50;
             txtRepetir.Name = "txtRepetir";
-            txtRepetir.Size = new Size(225, 23);
+            txtRepetir.Size = new Size(257, 27);
             txtRepetir.TabIndex = 5;
             txtRepetir.UseSystemPasswordChar = true;
             // 
             // btnGuardar
             // 
-            btnGuardar.Location = new Point(184, 280);
+            btnGuardar.Location = new Point(452, 407);
+            btnGuardar.Margin = new Padding(3, 4, 3, 4);
             btnGuardar.Name = "btnGuardar";
-            btnGuardar.Size = new Size(100, 30);
+            btnGuardar.Size = new Size(114, 40);
             btnGuardar.TabIndex = 15;
             btnGuardar.Text = "Guardar";
             btnGuardar.UseVisualStyleBackColor = true;
@@ -254,9 +268,10 @@ namespace Obligatorio_Presentacion
             // 
             // btnCancelar
             // 
-            btnCancelar.Location = new Point(290, 280);
+            btnCancelar.Location = new Point(452, 455);
+            btnCancelar.Margin = new Padding(3, 4, 3, 4);
             btnCancelar.Name = "btnCancelar";
-            btnCancelar.Size = new Size(100, 30);
+            btnCancelar.Size = new Size(114, 40);
             btnCancelar.TabIndex = 16;
             btnCancelar.Text = "Cancelar";
             btnCancelar.UseVisualStyleBackColor = true;
@@ -265,10 +280,10 @@ namespace Obligatorio_Presentacion
             // FrmCliente
             // 
             AcceptButton = btnGuardar;
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             CancelButton = btnCancelar;
-            ClientSize = new Size(414, 330);
+            ClientSize = new Size(574, 508);
             Controls.Add(btnCancelar);
             Controls.Add(btnGuardar);
             Controls.Add(grpAcceso);
@@ -287,6 +302,7 @@ namespace Obligatorio_Presentacion
             Controls.Add(cboTipo);
             Controls.Add(lblTipo);
             FormBorderStyle = FormBorderStyle.FixedDialog;
+            Margin = new Padding(3, 4, 3, 4);
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmCliente";

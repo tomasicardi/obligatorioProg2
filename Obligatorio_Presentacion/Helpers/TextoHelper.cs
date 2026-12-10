@@ -2,7 +2,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Presentacion
 {
-    // Textos para mostrar los estados en pantalla ("En preparación" en vez de "EnPreparacion")
+    
     internal static class TextoHelper
     {
         public static string Estado(EstadoUnidad estado)
@@ -37,7 +37,7 @@ namespace Obligatorio_Presentacion
             return "$ " + importe.ToString("N2");
         }
 
-        // Opciones de estado de unidad para los ComboBox
+       
         public static List<Opcion> OpcionesEstadoUnidad(bool conTodos)
         {
             List<Opcion> opciones = new List<Opcion>();

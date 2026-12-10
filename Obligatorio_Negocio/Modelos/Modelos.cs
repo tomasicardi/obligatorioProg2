@@ -6,7 +6,7 @@ using Obligatorio_Entidades;
 
 namespace Obligatorio_Negocio;
 
-// Áreas del sistema, usadas para los permisos por rol
+
 public enum Funcionalidad
 {
     Clientes,

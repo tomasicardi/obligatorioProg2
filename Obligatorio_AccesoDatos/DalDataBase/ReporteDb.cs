@@ -5,10 +5,10 @@ namespace Obligatorio_AccesoDatos;
 
 public class ReporteDb : IReporteRepositorio
 {
-    // Días de una contratación: fecha_fin - fecha_inicio + 1
+    
     private const string DIAS = "(DATEDIFF(day, c.fecha_inicio, c.fecha_fin) + 1)";
 
-    // CU23: tipo, unidades alquiladas y cantidad de contrataciones en el período
+    
     public List<ReporteMasAlquilado> MasAlquilado(DateTime desde, DateTime hasta)
     {
         string query = "SELECT t.nombre, SUM(i.cantidad), COUNT(DISTINCT c.id_contratacion) " +
@@ -43,9 +43,7 @@ public class ReporteDb : IReporteRepositorio
         return lista;
     }
 
-    // CU24: por depósito y tipo, cuánto hay, cuánto está comprometido y cuánto queda disponible.
-    // Lo comprometido por depósito son las unidades ya asignadas que salen de ese depósito.
-    // La fila "TOTAL" de cada tipo suma todo lo comprometido, aunque todavía no tenga unidades asignadas.
+    
     public List<ReporteDisponibilidad> Disponibilidad(DateTime desde, DateTime hasta)
     {
         List<ReporteDisponibilidad> filas = new List<ReporteDisponibilidad>();
@@ -138,7 +136,7 @@ public class ReporteDb : IReporteRepositorio
         return resultado;
     }
 
-    // CU25: cliente, cantidad de contrataciones e importe contratado en el período
+    
     public List<ReporteCliente> ContratacionesPorCliente(DateTime desde, DateTime hasta)
     {
         string query = "SELECT cl.nombre, COUNT(DISTINCT c.id_contratacion), " +
@@ -176,7 +174,7 @@ public class ReporteDb : IReporteRepositorio
         return lista;
     }
 
-    // CU26: por contratación, importe total (ítems + cargos), pagos y saldo
+    
     public List<ReporteCuenta> CuentasPorCobrar(bool soloConSaldo)
     {
         string query = "SELECT c.id_contratacion, cl.nombre, " +
@@ -219,7 +217,7 @@ public class ReporteDb : IReporteRepositorio
         return lista;
     }
 
-    // CU27: por equipamiento y tipo de incidencia, devoluciones afectadas y cargos generados
+   
     public List<ReporteIncidencia> IncidenciasDevoluciones(DateTime desde, DateTime hasta)
     {
         string query = "SELECT t.nombre, ti.nombre, COUNT(DISTINCT i.id_devolucion), ISNULL(SUM(ca.monto), 0) " +

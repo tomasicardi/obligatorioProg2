@@ -12,8 +12,7 @@ public class UnidadDb : IUnidadRepositorio
         "JOIN tipo_equipo t ON t.id_tipo_equipo = e.id_tipo_equipo " +
         "JOIN deposito d ON d.id_deposito = e.id_deposito ";
 
-    // Una unidad está ocupada si tiene una asignación vigente en una contratación aceptada,
-    // todavía sin devolver y que se superpone con el período
+    
     internal const string CONDICION_ASIGNADA_EN_PERIODO =
         "EXISTS (SELECT 1 FROM asignacion a " +
         "JOIN contratacion c ON c.id_contratacion = a.id_contratacion " +
@@ -58,7 +57,7 @@ public class UnidadDb : IUnidadRepositorio
         }
     }
 
-    // El estado no se cambia acá, se cambia con CambiarEstado
+    
     public void Modificar(Unidad unidad)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -141,7 +140,7 @@ public class UnidadDb : IUnidadRepositorio
         return Buscar(null, null, null);
     }
 
-    // Los filtros que vienen en null no se aplican
+    
     public List<Unidad> Buscar(int? tipoId, int? depositoId, EstadoUnidad? estado)
     {
         string query = SELECT_UNIDAD +
@@ -155,7 +154,7 @@ public class UnidadDb : IUnidadRepositorio
             new SqlParameter("@Estado", estado.HasValue ? (object)(int)estado.Value : DBNull.Value));
     }
 
-    // Unidades disponibles que no están asignadas a otra contratación en ese período
+    
     public List<Unidad> ObtenerLibresEnPeriodo(int tipoId, DateTime desde, DateTime hasta)
     {
         string query = SELECT_UNIDAD +
@@ -168,7 +167,7 @@ public class UnidadDb : IUnidadRepositorio
             new SqlParameter("@Hasta", hasta.Date));
     }
 
-    // Unidades que se pueden alquilar: todas menos las que están en mantenimiento o fuera de servicio
+    
     public int ContarOperativas(int tipoId)
     {
         return DatosHelper.EjecutarEscalar(
@@ -191,7 +190,7 @@ public class UnidadDb : IUnidadRepositorio
             new SqlParameter("@Id", unidadId));
     }
 
-    // ---------------- Métodos auxiliares ----------------
+    
 
     private void GuardarValores(Unidad unidad, SqlConnection connection, SqlTransaction transaccion)
     {

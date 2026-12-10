@@ -25,7 +25,7 @@ public class Solicitud
     public EstadoSolicitud Estado { get; set; } = EstadoSolicitud.Pendiente;
     public List<ItemSolicitud> Items { get; set; } = new();
 
-    // Solo se pueden modificar las que todavía no fueron resueltas
+    
     public bool PuedeModificarse => Estado == EstadoSolicitud.Pendiente || Estado == EstadoSolicitud.Modificada;
 
     public bool PuedePasarA(EstadoSolicitud nuevo)

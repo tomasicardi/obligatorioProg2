@@ -5,8 +5,7 @@ namespace Obligatorio_AccesoDatos;
 
 public class DevolucionDb : IDevolucionRepositorio
 {
-    // Guarda en una sola transacción la devolución, sus incidencias, los cargos, los mantenimientos,
-    // el nuevo estado de cada unidad y los descuentos de stock por daños o faltantes.
+    
     public int Registrar(int contratacionId, Devolucion devolucion, Dictionary<int, EstadoUnidad> estadosUnidades,
                          List<StockDeposito> descuentosStock)
     {

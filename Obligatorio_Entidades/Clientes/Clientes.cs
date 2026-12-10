@@ -21,7 +21,7 @@ public abstract class Cliente
 
     public abstract string ObtenerIdentificacion();
 
-    // Los largos máximos son los de la tabla cliente
+    
     public virtual List<string> Validar()
     {
         var errores = new List<string>();

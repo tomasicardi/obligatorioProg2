@@ -12,7 +12,7 @@ public class MantenimientoDb : IMantenimientoRepositorio
         "JOIN equipo e ON e.id_equipo = m.id_equipo " +
         "JOIN tipo_equipo t ON t.id_tipo_equipo = e.id_tipo_equipo ";
 
-    // Registra el mantenimiento y pasa la unidad a En mantenimiento, todo junto
+    
     public int Alta(Mantenimiento mantenimiento)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
@@ -43,7 +43,7 @@ public class MantenimientoDb : IMantenimientoRepositorio
         }
     }
 
-    // También la usa DevolucionDb cuando una incidencia genera un mantenimiento
+    
     internal static int Insertar(Mantenimiento mantenimiento, SqlConnection connection, SqlTransaction transaccion)
     {
         string query = "INSERT INTO mantenimiento (fecha, motivo, tipo, id_equipo, id_incidencia) " +
@@ -68,7 +68,7 @@ public class MantenimientoDb : IMantenimientoRepositorio
             new SqlParameter("@Id", mantenimiento.Id));
     }
 
-    // Cierra el mantenimiento y deja la unidad en el estado final, todo junto
+    
     public void Finalizar(Mantenimiento mantenimiento, EstadoUnidad estadoFinal)
     {
         SqlConnection connection = new SqlConnection(Constantes.CONEXION_BD);
