@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using Obligatorio_AccesoDatos;
 using Obligatorio_Entidades;
 
@@ -24,7 +22,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         Usuario encontrado = _usuarioRepositorio.ObtenerPorNombreUsuario(usuario.Trim());
 
        
-        if (encontrado == null || encontrado.PasswordHash != Hashear(contrasena))
+        if (encontrado == null || encontrado.Contrasena != contrasena)
             throw new CredencialesInvalidasException("Usuario o contraseña incorrectos.");
         if (!encontrado.Activo)
             throw new CredencialesInvalidasException("El usuario está desactivado.");
@@ -52,7 +50,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         Usuario nuevo = new Usuario
         {
             NombreUsuario = usuario.Trim(),
-            PasswordHash = Hashear(contrasena),
+            Contrasena = contrasena,
             Rol = RolUsuario.Cliente
         };
         return _usuarioRepositorio.AltaConCliente(nuevo, cliente);
@@ -74,7 +72,7 @@ public class AutenticacionServicio : IAutenticacionServicio
         Usuario nuevo = new Usuario
         {
             NombreUsuario = usuario.Trim(),
-            PasswordHash = Hashear(contrasena),
+            Contrasena = contrasena,
             Rol = RolUsuario.Cliente,
             Cliente = cliente
         };
@@ -102,21 +100,11 @@ public class AutenticacionServicio : IAutenticacionServicio
             throw new ValidacionException("El nombre de usuario es obligatorio.");
         if (usuario.Trim().Length < 4 || usuario.Trim().Length > 30)
             throw new ValidacionException("El nombre de usuario debe tener entre 4 y 30 caracteres.");
-        if (string.IsNullOrEmpty(contrasena) || contrasena.Length < 6)
-            throw new ValidacionException("La contraseña debe tener al menos 6 caracteres.");
+        if (string.IsNullOrEmpty(contrasena) || contrasena.Length < 6 || contrasena.Length > 30)
+            throw new ValidacionException("La contraseña debe tener entre 6 y 30 caracteres.");
         if (!contrasena.Any(char.IsDigit) || !contrasena.Any(char.IsLetter))
             throw new ValidacionException("La contraseña debe tener letras y números.");
         if (_usuarioRepositorio.ExisteNombreUsuario(usuario.Trim()))
             throw new ReglaNegocioException("Ese nombre de usuario ya está en uso.");
-    }
-
-    
-    public static string Hashear(string texto)
-    {
-        using (SHA256 sha = SHA256.Create())
-        {
-            byte[] bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(texto));
-            return BitConverter.ToString(bytes).Replace("-", "");
-        }
     }
 }

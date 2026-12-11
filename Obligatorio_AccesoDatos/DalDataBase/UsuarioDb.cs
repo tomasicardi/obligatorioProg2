@@ -12,7 +12,7 @@ public class UsuarioDb : IUsuarioRepositorio
                        "SELECT CAST(SCOPE_IDENTITY() AS INT);";
         usuario.Id = DatosHelper.EjecutarEscalar(query,
             new SqlParameter("@Usuario", usuario.NombreUsuario),
-            new SqlParameter("@Contrasena", usuario.PasswordHash),
+            new SqlParameter("@Contrasena", usuario.Contrasena),
             new SqlParameter("@Rol", DatosHelper.RolATexto(usuario.Rol)),
             new SqlParameter("@ClienteId", usuario.Cliente != null ? (object)usuario.Cliente.Id : DBNull.Value));
         return usuario.Id;
@@ -34,7 +34,7 @@ public class UsuarioDb : IUsuarioRepositorio
                            "SELECT CAST(SCOPE_IDENTITY() AS INT);";
             SqlCommand command = new SqlCommand(query, connection, transaccion);
             command.Parameters.AddWithValue("@Usuario", usuario.NombreUsuario);
-            command.Parameters.AddWithValue("@Contrasena", usuario.PasswordHash);
+            command.Parameters.AddWithValue("@Contrasena", usuario.Contrasena);
             command.Parameters.AddWithValue("@Rol", DatosHelper.RolATexto(RolUsuario.Cliente));
             command.Parameters.AddWithValue("@ClienteId", clienteId);
             usuario.Id = (int)command.ExecuteScalar();
@@ -89,7 +89,7 @@ public class UsuarioDb : IUsuarioRepositorio
                 {
                     Id = reader.GetInt32(0),
                     NombreUsuario = reader.GetString(1),
-                    PasswordHash = reader.GetString(2),
+                    Contrasena = reader.GetString(2),
                     Rol = DatosHelper.TextoARol(reader.GetString(3)),
                     Activo = DatosHelper.LeerBool(reader, 5)
                 };

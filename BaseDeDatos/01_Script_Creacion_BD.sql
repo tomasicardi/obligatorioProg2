@@ -343,7 +343,7 @@ foreign key(id_aspecto) references aspecto_valoracion(id_aspecto)
 create table usuario(
 id_usuario integer identity(1,1) primary key,
 nombre_usuario varchar(30) unique not null,
-contrasena varchar(64) not null,
+contrasena varchar(30) not null,
 rol varchar(15) check(rol in('ADMINISTRADOR','CLIENTE')) not null,
 id_cliente integer,
 activo integer default 1 check(activo=0 or activo=1) not null,
@@ -394,8 +394,7 @@ insert into aspecto_valoracion(id_aspecto, nombre) values
 (1,'ALQUILER EN GENERAL'),
 (2,'ESTADO DEL EQUIPO');
 
-/* Usuario administrador inicial: admin / Admin123
-   La contraseña se guarda con hash SHA-256 (nunca en texto plano). */
+/* Usuario administrador inicial: admin / Admin123 */
 insert into usuario(nombre_usuario, contrasena, rol, id_cliente) values
-('admin','3B612C75A7B5048A435FB6EC81E52FF92D6D795A8B5A9C17070F6A63C97A53B2','ADMINISTRADOR',null);
-go
+('admin','Admin123','ADMINISTRADOR',null);
+
